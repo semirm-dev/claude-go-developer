@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #24 · Auth: Access and refresh tokens
+// Auth: Access and refresh tokens
 package main
 
 import (
@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
+	"example.com/go-spa-auth/e1-access-and-refresh-tokens/jwt"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"github.com/semirm-dev/jwt"
 )
 
 type Auth struct {

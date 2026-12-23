@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #33 · Kubernetes Operators: Testing
+// Kubernetes Operators: Testing
 package widget
 
 import (
@@ -13,7 +13,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
-	goplusplusv1 "github.com/semirm-dev/goplusplus/examples/g4-testing/api/v1"
+	examplev1 "example.com/go-k8s-operators/g4-testing/api/v1"
 )
 
 var (
@@ -22,7 +22,7 @@ var (
 )
 
 func TestMain(m *testing.M) {
-	if err := goplusplusv1.AddToScheme(scheme.Scheme); err != nil {
+	if err := examplev1.AddToScheme(scheme.Scheme); err != nil {
 		log.Fatal(err)
 	}
 

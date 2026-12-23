@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #25 · Auth: CSRF
+// Auth: CSRF
 package main
 
 import (

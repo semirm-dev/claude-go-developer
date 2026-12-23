@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #22 · Web servers: Handlers
+// Web servers: Handlers
 package main
 
 import (

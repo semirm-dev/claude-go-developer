@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #14 · Concurrency: errgroup
+// Concurrency: errgroup
 package main
 
 import (

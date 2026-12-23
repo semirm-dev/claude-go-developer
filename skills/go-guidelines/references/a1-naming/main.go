@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #1 · Coding guidelines: Naming
+// Coding guidelines: Naming
 //
 // Package names: transport, discount, inventory.
 // Not: transport_utils, transportUtils, services, controllers.

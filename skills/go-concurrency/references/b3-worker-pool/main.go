@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #10 · Concurrency: Worker pool
+// Concurrency: Worker pool
 package main
 
 import (

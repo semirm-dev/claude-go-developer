@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #31-#32 · Kubernetes Operators
+// Kubernetes Operators
 package main
 
 import (
@@ -10,8 +10,8 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 
-	goplusplusv1 "github.com/semirm-dev/goplusplus/examples/g2-g3-reconcile/api/v1"
-	"github.com/semirm-dev/goplusplus/examples/g2-g3-reconcile/internal/widget"
+	examplev1 "example.com/go-k8s-operators/g2-g3-reconcile/api/v1"
+	"example.com/go-k8s-operators/g2-g3-reconcile/internal/widget"
 )
 
 func main() {
@@ -20,7 +20,7 @@ func main() {
 	// register the schemes, the types the manager can watch and handle
 	scheme := runtime.NewScheme()
 	utilruntime.Must(clientgoscheme.AddToScheme(scheme))
-	utilruntime.Must(goplusplusv1.AddToScheme(scheme))
+	utilruntime.Must(examplev1.AddToScheme(scheme))
 
 	// create a new manager (it runs the controllers)
 	// TODO: metrics, health probes and leader election before running it in production.

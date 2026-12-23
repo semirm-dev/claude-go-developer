@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #2 · Coding guidelines: Structs
+// Coding guidelines: Structs
 package main
 
 import "fmt"

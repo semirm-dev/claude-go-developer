@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #29 · gRPC: Streaming
+// gRPC: Streaming
 package main
 
 import (
@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	orderv1 "github.com/semirm-dev/goplusplus/examples/f1-protobuf-and-buf/gen/order/v1"
+	orderv1 "example.com/go-grpc/f1-protobuf-and-buf/gen/order/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"

@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #9 · Concurrency: Closing channels
+// Concurrency: Closing channels
 package main
 
 import (

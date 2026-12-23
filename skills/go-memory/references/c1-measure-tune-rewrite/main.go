@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #15 · Memory: Measure, tune, rewrite
+// Memory: Measure, tune, rewrite
 //
 // A small service to practice on. See README.md for the walkthrough.
 //

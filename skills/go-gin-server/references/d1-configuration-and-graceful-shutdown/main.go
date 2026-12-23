@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #20 · Web servers: Configuration and graceful shutdown
+// Web servers: Configuration and graceful shutdown
 package main
 
 import (

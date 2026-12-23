@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"errors"
 
-	"github.com/semirm-dev/goplusplus/examples/a6-a7-project-layout/orders"
+	"example.com/go-guidelines/a6-a7-project-layout/orders"
 )
 
 // Implements orders.Repository.

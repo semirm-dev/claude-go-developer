@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #33 · Kubernetes Operators: Testing
+// Kubernetes Operators: Testing
 package widget
 
 import (
@@ -12,7 +12,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 
-	goplusplusv1 "github.com/semirm-dev/goplusplus/examples/g4-testing/api/v1"
+	examplev1 "example.com/go-k8s-operators/g4-testing/api/v1"
 )
 
 // Reconciler merges a Widget's fragments into a ConfigMap it owns.
@@ -21,11 +21,11 @@ type Reconciler struct {
 	Scheme *runtime.Scheme
 }
 
-// +kubebuilder:rbac:groups=goplusplus.semirmahovkic.xyz,resources=widgets,verbs=get;list;watch
+// +kubebuilder:rbac:groups=example.com,resources=widgets,verbs=get;list;watch
 // +kubebuilder:rbac:groups=core,resources=configmaps,verbs=get;list;watch;create;update;patch
 
 func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	var w goplusplusv1.Widget
+	var w examplev1.Widget
 	if err := r.Get(ctx, req.NamespacedName, &w); err != nil {
 		return ctrl.Result{}, client.IgnoreNotFound(err)
 	}
@@ -41,7 +41,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 // SetupWithManager registers the controller and what it watches.
 func (r *Reconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
-		For(&goplusplusv1.Widget{}).
+		For(&examplev1.Widget{}).
 		Owns(&corev1.ConfigMap{}).
 		Named("widget").
 		Complete(r)

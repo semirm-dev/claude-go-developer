@@ -1,5 +1,5 @@
-// 🌩 Go++ 🌩 #6 · Coding guidelines: Project layout
-// 🌩 Go++ 🌩 #7 · Coding guidelines: Inside a feature/slice
+// Coding guidelines: Project layout
+// Coding guidelines: Inside a feature/slice
 //
 // By feature, not by layer (controllers/, services/, repositories/).
 // Each feature starts with one file and grows when it needs to.
@@ -13,10 +13,10 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
-	discount "github.com/semirm-dev/goplusplus/examples/a6-a7-project-layout/discount/transport"
-	"github.com/semirm-dev/goplusplus/examples/a6-a7-project-layout/orders"
-	"github.com/semirm-dev/goplusplus/examples/a6-a7-project-layout/orders/repository"
-	"github.com/semirm-dev/goplusplus/examples/a6-a7-project-layout/orders/transport"
+	discount "example.com/go-guidelines/a6-a7-project-layout/discount/transport"
+	"example.com/go-guidelines/a6-a7-project-layout/orders"
+	"example.com/go-guidelines/a6-a7-project-layout/orders/repository"
+	"example.com/go-guidelines/a6-a7-project-layout/orders/transport"
 )
 
 // The only place the features meet.

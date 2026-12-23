@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #26 · Auth: OAuth login
+// Auth: OAuth login
 package main
 
 import (

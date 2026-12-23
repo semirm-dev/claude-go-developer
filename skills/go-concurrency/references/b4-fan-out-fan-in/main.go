@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #11 · Concurrency: Fan-out, fan-in
+// Concurrency: Fan-out, fan-in
 package main
 
 import (

@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #4 · Coding guidelines: Error handling
+// Coding guidelines: Error handling
 package main
 
 import (

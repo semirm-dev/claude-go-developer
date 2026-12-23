@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #21 · Web servers: Middleware
+// Web servers: Middleware
 package main
 
 import (

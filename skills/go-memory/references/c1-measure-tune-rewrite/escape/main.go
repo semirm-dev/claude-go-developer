@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #15 · Memory: Measure, tune, rewrite
+// Memory: Measure, tune, rewrite
 package main
 
 // Run: go build -gcflags="-m" ./escape

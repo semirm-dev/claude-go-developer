@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #16 · Memory: Avoid interface boxing
+// Memory: Avoid interface boxing
 package main
 
 import (

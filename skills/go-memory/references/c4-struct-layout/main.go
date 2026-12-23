@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #18 · Memory: Struct layout
+// Memory: Struct layout
 package main
 
 import (

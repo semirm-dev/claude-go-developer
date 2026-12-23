@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #19 · Memory: sync.Pool
+// Memory: sync.Pool
 package main
 
 import (

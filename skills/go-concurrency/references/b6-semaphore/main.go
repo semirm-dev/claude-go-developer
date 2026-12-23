@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #13 · Concurrency: Semaphore
+// Concurrency: Semaphore
 package main
 
 import (

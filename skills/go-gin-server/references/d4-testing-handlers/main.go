@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #23 · Web servers: Testing handlers
+// Web servers: Testing handlers
 package main
 
 import (

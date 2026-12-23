@@ -1,6 +1,6 @@
 # claude-go-developer
 
-[![Go](https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-subagent_%2B_skills-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/semirm-dev/claude-go-developer)](https://github.com/semirm-dev/claude-go-developer/commits/main)
@@ -18,7 +18,12 @@ skills/go-grpc/             buf, proto evolution, servers, streaming
 skills/go-k8s-operators/    CRDs, reconcile, status, finalizers, testing
 ```
 
-Each skill has a `SKILL.md` and runnable reference code in `references/`.
+Each skill has a `SKILL.md` and reference code in `references/`. That folder is its own Go module, so you can build it on its own:
+
+```bash
+cd skills/go-concurrency/references
+go vet ./... && go test ./...
+```
 
 ## Install
 
@@ -88,8 +93,14 @@ Start a new Claude Code session, then:
 
 ## Notes
 
-- The gRPC (`go-grpc`) and Kubernetes (`go-k8s-operators`) references need generated code before they compile: run `buf generate` in `f1-protobuf-and-buf/`, and `controller-gen object paths=./...` for the operator examples.
-- The other references pass `go vet` and `go test -race`.
+- The references pass `go vet` and `go test -race`.
+- The `g4-testing` operator tests need a local Kubernetes API server. Install `setup-envtest` and point the tests at it, from `skills/go-k8s-operators/references`:
+
+  ```bash
+  go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest
+  KUBEBUILDER_ASSETS="$(setup-envtest use -p path)" go test ./...
+  ```
+- The generated gRPC and operator code is included. After changing a `.proto` file or a CRD struct, generate it again with `buf generate` or `controller-gen` (see the skill).
 
 ## License
 

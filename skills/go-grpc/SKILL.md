@@ -5,7 +5,7 @@ description: The user's rules for gRPC and Protobuf in Go - buf for generation, 
 
 # gRPC and Protobuf
 
-Reference code is in `references/` (`f1-protobuf-and-buf` has `buf.yaml`, `buf.gen.yaml` and an example proto).
+Reference code is in `references/` (`f1-protobuf-and-buf` has `buf.yaml`, `buf.gen.yaml`, an example proto and the generated code).
 
 ## Protobuf with buf
 

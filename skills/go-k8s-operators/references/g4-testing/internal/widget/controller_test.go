@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #33 · Kubernetes Operators: Testing
+// Kubernetes Operators: Testing
 package widget
 
 import (
@@ -13,15 +13,15 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	goplusplusv1 "github.com/semirm-dev/goplusplus/examples/g4-testing/api/v1"
+	examplev1 "example.com/go-k8s-operators/g4-testing/api/v1"
 )
 
 const merged = "vpn: on\nfirewall: strict"
 
-func newWidget(name string) *goplusplusv1.Widget {
-	return &goplusplusv1.Widget{
+func newWidget(name string) *examplev1.Widget {
+	return &examplev1.Widget{
 		ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "default"},
-		Spec:       goplusplusv1.WidgetSpec{Fragments: []string{"vpn: on", "firewall: strict"}},
+		Spec:       examplev1.WidgetSpec{Fragments: []string{"vpn: on", "firewall: strict"}},
 	}
 }
 

@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #32 · Kubernetes Operators: Spec and status
+// Kubernetes Operators: Spec and status
 package widget
 
 import "context"

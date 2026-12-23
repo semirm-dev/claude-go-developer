@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #12 · Concurrency: Pipeline
+// Concurrency: Pipeline
 package main
 
 import (

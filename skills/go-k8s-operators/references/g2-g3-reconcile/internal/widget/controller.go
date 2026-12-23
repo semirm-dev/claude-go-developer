@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #31-#32 · Kubernetes Operators: Reconcile loop, Spec and status
+// Kubernetes Operators: Reconcile loop, Spec and status
 package widget
 
 import (
@@ -15,10 +15,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 
-	goplusplusv1 "github.com/semirm-dev/goplusplus/examples/g2-g3-reconcile/api/v1"
+	examplev1 "example.com/go-k8s-operators/g2-g3-reconcile/api/v1"
 )
 
-const fin = "goplusplus.semirmahovkic.xyz/shield"
+const fin = "example.com/shield"
 
 // Reconciler merges a Widget's fragments into a ConfigMap it owns, and keeps
 // the Widget protected by AWS Shield while it exists.
@@ -32,13 +32,13 @@ type Reconciler struct {
 // widgets/status and widgets/finalizers are separate, so users can edit
 // a Widget without being able to touch its status.
 //
-// +kubebuilder:rbac:groups=goplusplus.semirmahovkic.xyz,resources=widgets,verbs=get;list;watch;update
-// +kubebuilder:rbac:groups=goplusplus.semirmahovkic.xyz,resources=widgets/status,verbs=update
-// +kubebuilder:rbac:groups=goplusplus.semirmahovkic.xyz,resources=widgets/finalizers,verbs=update
+// +kubebuilder:rbac:groups=example.com,resources=widgets,verbs=get;list;watch;update
+// +kubebuilder:rbac:groups=example.com,resources=widgets/status,verbs=update
+// +kubebuilder:rbac:groups=example.com,resources=widgets/finalizers,verbs=update
 // +kubebuilder:rbac:groups=core,resources=configmaps,verbs=get;list;watch;create;update
 
 func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	var w goplusplusv1.Widget
+	var w examplev1.Widget
 
 	// #### Get the current object ####
 
@@ -129,7 +129,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 // SetupWithManager registers the controller and what it watches.
 func (r *Reconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
-		For(&goplusplusv1.Widget{}).
+		For(&examplev1.Widget{}).
 		Owns(&corev1.ConfigMap{}). // someone edits the ConfigMap -> reconcile its Widget
 		Named("widget").
 		Complete(r)

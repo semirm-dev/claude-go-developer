@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package order.v1;
 
-option go_package = "github.com/semirm-dev/goplusplus/examples/f1-protobuf-and-buf/gen/order/v1;orderv1";
+option go_package = "example.com/go-grpc/f1-protobuf-and-buf/gen/order/v1;orderv1";
 
 service OrderService {
   // Unary: one request, one response.

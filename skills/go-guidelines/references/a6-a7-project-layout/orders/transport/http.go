@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/semirm-dev/goplusplus/examples/a6-a7-project-layout/orders"
+	"example.com/go-guidelines/a6-a7-project-layout/orders"
 )
 
 func Routes(mux *http.ServeMux, svc *orders.Service) {

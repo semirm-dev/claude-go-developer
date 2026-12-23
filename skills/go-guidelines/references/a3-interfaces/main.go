@@ -1,4 +1,4 @@
-// 🌩 Go++ 🌩 #3 · Coding guidelines: Interfaces
+// Coding guidelines: Interfaces
 package main
 
 import "fmt"
