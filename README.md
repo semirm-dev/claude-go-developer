@@ -44,8 +44,6 @@ cp agents/go-developer.md ~/.claude/agents/
 cp -R skills/go-* ~/.claude/skills/
 ```
 
-To pull in updates later, run `git pull` and copy the files again.
-
 ### Per project only
 
 To limit them to one project, put them in that project's `.claude/` folder instead of `~/.claude/`:
@@ -55,6 +53,31 @@ mkdir -p .claude/agents .claude/skills
 cp /path/to/claude-go-developer/agents/go-developer.md .claude/agents/
 cp -R /path/to/claude-go-developer/skills/go-* .claude/skills/
 ```
+
+## Update
+
+### If you used symlinks
+
+```bash
+cd ~/workspace/claude-go-developer
+git pull
+ln -sfn "$PWD/agents/go-developer.md" ~/.claude/agents/
+for s in skills/go-*; do ln -sfn "$PWD/$s" ~/.claude/skills/; done
+```
+
+Changes to existing skills arrive with `git pull`. The `ln` lines are for new skills, which have no link yet. They're safe to run every time.
+
+If a skill was renamed or removed, its old link stays behind and points to nothing. This lists such links, so you can `rm` them:
+
+```bash
+find -L ~/.claude/agents ~/.claude/skills -maxdepth 1 -type l
+```
+
+### If you copied the files
+
+Run `git pull` in your clone, then the two `cp` lines from the install step again. Files that were removed from this repo stay in `~/.claude` until you delete them.
+
+Either way, start a new Claude Code session afterwards.
 
 ## Check it works
 
